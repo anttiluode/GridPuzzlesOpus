@@ -1,0 +1,34 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Depth 3 control</title><style>body{font:15px/1.5 system-ui;max-width:760px;margin:24px auto;padding:0 16px;
+background:#fbfaf7;color:#222}@media(prefers-color-scheme:dark){body{background:#161616;color:#ddd}}
+pre{white-space:pre-wrap;font-size:13px}</style></head><body>
+<h1>Depth 3 and the random-encoder control</h1><p>Puzzles solved (held-out test pairs) by checks allowed.</p>
+<svg viewBox="0 0 640 320" width="100%" style="max-width:640px"><line x1="40" y1="280" x2="600" y2="280" stroke="currentColor" opacity=".4"/><line x1="40" y1="40" x2="40" y2="280" stroke="currentColor" opacity=".4"/><text x="40.0" y="296" font-size="11" text-anchor="middle" fill="currentColor">40</text><text x="152.0" y="296" font-size="11" text-anchor="middle" fill="currentColor">60</text><text x="264.0" y="296" font-size="11" text-anchor="middle" fill="currentColor">100</text><text x="376.0" y="296" font-size="11" text-anchor="middle" fill="currentColor">150</text><text x="488.0" y="296" font-size="11" text-anchor="middle" fill="currentColor">200</text><text x="600.0" y="296" font-size="11" text-anchor="middle" fill="currentColor">300</text><text x="34" y="44" font-size="11" text-anchor="end" fill="currentColor">60</text><text x="320.0" y="314" font-size="11" text-anchor="middle" fill="currentColor">checks allowed</text><polyline points="40.0,280.0 152.0,180.0 264.0,140.0 376.0,120.0 488.0,112.0 600.0,92.0" fill="none" stroke="#d4553a" stroke-width="2"><title>qwen</title></polyline><polyline points="40.0,280.0 152.0,180.0 264.0,168.0 376.0,140.0 488.0,116.0 600.0,92.0" fill="none" stroke="#3a7bd4" stroke-width="2"><title>qwen_random</title></polyline><polyline points="40.0,280.0 152.0,184.0 264.0,144.0 376.0,132.0 488.0,116.0 600.0,100.0" fill="none" stroke="#2a9d5c" stroke-width="2"><title>pixels</title></polyline><polyline points="40.0,280.0 152.0,272.0 264.0,272.0 376.0,272.0 488.0,264.0 600.0,252.0" fill="none" stroke="#e8a796" stroke-width="2" stroke-dasharray="4 3"><title>qwen_shuffled</title></polyline><polyline points="40.0,280.0 152.0,276.0 264.0,272.0 376.0,272.0 488.0,260.0 600.0,248.0" fill="none" stroke="#9dbbe8" stroke-width="2" stroke-dasharray="4 3"><title>qwen_random_shuffled</title></polyline><polyline points="40.0,280.0 152.0,280.0 264.0,280.0 376.0,280.0 488.0,276.0 600.0,260.0" fill="none" stroke="#9ad1b0" stroke-width="2" stroke-dasharray="4 3"><title>pixels_shuffled</title></polyline><polyline points="40.0,280.0 152.0,280.0 264.0,260.0 376.0,236.0 488.0,236.0 600.0,224.0" fill="none" stroke="#888" stroke-width="2" stroke-dasharray="4 3"><title>blind</title></polyline><polyline points="40.0,280.0 152.0,276.0 264.0,272.0 376.0,264.0 488.0,256.0 600.0,252.0" fill="none" stroke="#bbb" stroke-width="2" stroke-dasharray="4 3"><title>random</title></polyline><polyline points="40.0,280.0 152.0,280.0 264.0,280.0 376.0,280.0 488.0,280.0 600.0,280.0" fill="none" stroke="#000" stroke-width="2"><title>exhaustive</title></polyline></svg><p style="font-size:13px"><span style="margin-right:14px"><b style="color:#d4553a">━</b> qwen</span><span style="margin-right:14px"><b style="color:#3a7bd4">━</b> qwen_random</span><span style="margin-right:14px"><b style="color:#2a9d5c">━</b> pixels</span><span style="margin-right:14px"><b style="color:#e8a796">━</b> qwen_shuffled</span><span style="margin-right:14px"><b style="color:#9dbbe8">━</b> qwen_random_shuffled</span><span style="margin-right:14px"><b style="color:#9ad1b0">━</b> pixels_shuffled</span><span style="margin-right:14px"><b style="color:#888">━</b> blind</span><span style="margin-right:14px"><b style="color:#bbb">━</b> random</span><span style="margin-right:14px"><b style="color:#000">━</b> exhaustive</span></p><pre># Depth 3 and the random-encoder control — run 20261219-074138
+
+60 depth-3 tasks (seed 909), ~24 tools per task, budget 300 checks (depth 1 all, depth 2 best 24, beam 12), 24 calibration probes per task, block 8.
+
+Task filter: rejected 40 where a shorter program fits, 0 not expressible in the visible tools.
+
+## Solved on held-out test pairs, by checks allowed
+
+| arm | 40 | 60 | 100 | 150 | 200 | 300 | fit-but-wrong | encoder calibration s | search s |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| qwen | 0 | 25 | 35 | 40 | 42 | 47 | 0 | 426.7 | 217.47 |
+| qwen_random | 0 | 25 | 28 | 35 | 41 | 47 | 0 | 422.8 | 195.15 |
+| pixels | 0 | 24 | 34 | 37 | 41 | 45 | 0 | 1.4 | 1.86 |
+| qwen_shuffled | 0 | 2 | 2 | 2 | 4 | 7 | 0 |  | 67.14 |
+| qwen_random_shuffled | 0 | 1 | 2 | 2 | 5 | 8 | 0 |  | 68.86 |
+| pixels_shuffled | 0 | 0 | 0 | 0 | 1 | 5 | 0 |  | 2.05 |
+| blind | 0 | 0 | 5 | 11 | 11 | 14 | 0 |  | 0.38 |
+| random | 0 | 1 | 2 | 4 | 6 | 7 | 0 |  | 0.43 |
+| exhaustive | 0 | 0 | 0 | 0 | 0 | 0 | 0 |  | 3.24 |
+
+Exhaustive brute force (no budget): 60/60 right, median 2104 checks to the first fitting program, 3.24 s for all tasks on this CPU.
+
+## How to read it
+
+- **qwen vs qwen_random** is the question: same architecture, block, text, atlas and search. Only the weights differ. If they tie, the ranking comes from geometry, not pretraining.
+- ***_shuffled** keeps each encoder's geometry but swaps tool names. It should collapse.
+- **exhaustive** is the cost baseline. A ranker is only worth its calibration seconds if checks are expensive; its number of checks is what a ranker must beat.
+- fit-but-wrong: the program fits all three examples and fails the test pairs (underdetermination).
+</pre></body></html>
