@@ -61,7 +61,33 @@ where exhaustive needs a median of 2,104, and shuffling tool names drops it to 5
 checks this cheap, exhaustive is faster in wall time (2 s total). The ranker matters only when a check costs
 more than a few milliseconds.
 
-Open: whether `qwen` beats `pixels`, and whether `qwen` beats `qwen_random`. That is the 3060 run.
+## Result: RTX 3060 run [`runs/20261219-074138`](runs/20261219-074138/report.md)
+
+| arm | 60 | 100 | 150 | 300 checks | calibration s |
+|---|---:|---:|---:|---:|---:|
+| qwen (pretrained) | 25 | 35 | 40 | **47** | 427 |
+| qwen_random | 25 | 28 | 35 | **47** | 423 |
+| pixels | 24 | 34 | 37 | **45** | 1.4 |
+| shuffled controls | 0–2 | 0–2 | 0–2 | 5–8 | |
+| blind | 0 | 5 | 11 | 14 | |
+
+**Worked.** The atlas + search mechanism is real at depth 3: every encoder solves 45–47 of 60 within 300
+checks (exhaustive median 2,104), and every shuffled-label control collapses to 5–8.
+
+**Failed (the hypothesis, not the code).** Pretraining is not what makes it work. Random-weight Qwen ties
+pretrained Qwen at 300 checks, and cheap pixels are within two. Pretrained Qwen leads at 100 checks (35 vs 28),
+but on the discordant puzzles that is 15 vs 8, sign test p = 0.21, and 12 vs 7 at 150 (p = 0.36): not
+distinguishable from chance at n = 60.
+
+**Different puzzles.** Each Qwen arm solves 6 the other doesn't (union 53; with pixels 55; unsolved by all:
+10, 32, 36, 50, 52). Checked against the grids: all 6 pretrained-only wins keep the same set of colours;
+4 of the 6 random-only wins add or remove a colour (`keep`, `border`). The claim that pretrained wins are
+"pure spatial, zero colour change" is wrong: 5 of 6 change grid size and colour counts. Only 2 of 60 tasks
+keep both shape and colour counts. With 12 puzzles this pattern is a hypothesis, not a mechanism. The union
+is a hindsight upper bound, not an ensemble run under one budget.
+
+**Cost.** Each Qwen arm spent ~650 s; pixels 3 s; brute force solves all 60 in 3 s. For cheap checks the ranker
+is not worth it; for expensive checks pixels give almost all of the gain.
 
 ## Lineage
 
